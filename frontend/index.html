@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartCare Hospital - Your Health, Our Priority</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #2a6f97;
+            --light-blue: #70b7c7;
+            --dark-blue: #1c475d;
+            --light-green: #d4edda;
+            --white: #ffffff;
+            --light-grey: #f8f9fa;
+            --dark-grey: #343a40;
+            --text-color: #495057;
+            --border-color: #e9ecef;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-grey);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-blue);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        button {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background-color: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--dark-grey);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-blue);
+            border-radius: 5px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Header & Navigation */
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            top: 0;
+            padding: 15px 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--dark-blue);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            color: var(--dark-grey);
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary-blue);
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-blue);
+            left: 0;
+            bottom: -5px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after,
+        .nav-menu a.active::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://source.unsplash.com/1600x900/?hospital,doctor') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .hero .btn-primary {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background-color: var(--light-blue);
+        }
+
+        .hero .btn-primary:hover {
+            background-color: var(--primary-blue);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary-blue);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card i {
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+
+        /* Doctors Section */
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .doctor-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .doctor-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .doctor-info {
+            padding: 25px;
+        }
+
+        .doctor-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: var(--dark-blue);
+        }
+
+        .doctor-info p {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+
+        .doctor-info .specialization {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .doctor-info .experience {
+            color: var(--dark-grey);
+        }
+
+        .doctor-info .timings {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            margin-top: 10px;
+        }
+
+        /* Facilities Section */
+        .facilities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            list-style: none;
+            margin-top: 50px;
+        }
+
+        .facilities-list li {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            color: var(--dark-grey);
+            border-left: 5px solid var(--light-blue);
+            transition: transform 0.2s ease;
+        }
+
+        .facilities-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .facilities-list li i {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .testimonials h2 {
+            color: var(--white);
+        }
+
+        .testimonials h2::after {
+            background-color: var(--light-blue);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-card p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .testimonial-card .patient-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--light-green);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .contact-info, .appointment-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-info h3, .appointment-form h3 {
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 25px;
+        }
+
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .contact-details div i {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            width: 30px;
+        }
+
+        .appointment-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .appointment-form label {
+            font-weight: 600;
+            color: var(--dark-grey);
+        }
+
+        .appointment-form input[type="text"],
+        .appointment-form input[type="email"],
+        .appointment-form input[type="tel"],
+        .appointment-form input[type="date"],
+        .appointment-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .appointment-form input:focus,
+        .appointment-form textarea:focus {
+            border-color: var(--primary-blue);
+            outline: none;
+        }
+
+        .appointment-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .appointment-form button {
+            background-color: var(--primary-blue);
+            padding: 15px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+        }
+
+        .appointment-form button:hover {
+            background-color: var(--dark-blue);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-grey);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            margin-top: auto;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Utility classes for icons (Unicode characters) */
+        .icon::before {
+            margin-right: 10px;
+        }
+        
+        .icon-heart::before { content: "❤️"; }
+        .icon-brain::before { content: "🧠"; }
+        .icon-bone::before { content: "🦴"; }
+        .icon-child::before { content: "👶"; }
+        .icon-ambulance::before { content: "🚑"; }
+        .icon-microscope::before { content: "🔬"; }
+        .icon-bed::before { content: "🛏️"; }
+        .icon-pharmacy::before { content: "💊"; }
+        .icon-wifi::before { content: "📶"; }
+        .icon-food::before { content: "🍽️"; }
+        .icon-parking::before { content: "🅿️"; }
+        .icon-phone::before { content: "📞"; }
+        .icon-envelope::before { content: "✉️"; }
+        .icon-map-marker::before { content: "📍"; }
+        .icon-calendar::before { content: "📅"; }
+        .icon-user::before { content: "👤"; }
+        .icon-star::before { content: "⭐"; }
+
+        /* Data Display Section */
+        #data-display {
+            padding: 40px 0;
+            background-color: var(--light-green);
+            color: var(--dark-grey);
+            text-align: center;
+        }
+
+        #data-display h3 {
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        #data-content {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 0 auto;
+            max-width: 600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        #data-content pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        #data-content p {
+            font-style: italic;
+            color: var(--text-color);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-text, .about-image {
+                min-width: unset;
+                width: 100%;
+            }
+
+            .about-image img {
+                height: 300px;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .contact-info, .appointment-form {
+                min-width: unset;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 0;
+                text-align: center;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 15px 20px;
+                border-bottom: 1px solid var(--light-grey);
+            }
+
+            .nav-menu a:hover, .nav-menu a.active {
+                 background-color: var(--light-grey);
+            }
+             .nav-menu a::after {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero {
+                padding: 150px 0 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card h3, .doctor-info h3 {
+                font-size: 1.3rem;
+            }
+            .contact-info h3, .appointment-form h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">SmartCare <span>Hospital</span></a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#doctors">Doctors</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Your Health, Our Priority</h1>
+                <p>Providing compassionate and cutting-edge healthcare services for a healthier community.</p>
+                <a href="#contact"><button class="btn-primary">Book an Appointment</button></a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>About SmartCare Hospital</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>SmartCare Hospital is a leading healthcare institution dedicated to providing comprehensive and advanced medical care. Established with a vision to serve humanity with excellence, we combine state-of-the-art technology with a team of highly skilled and compassionate medical professionals.</p>
+                        <p>Our commitment extends beyond treatment to patient education, preventive care, and fostering a healing environment. We believe in a holistic approach to health, ensuring every patient receives personalized attention and the best possible outcomes.</p>
+                        <p>From routine check-ups to complex surgeries, SmartCare Hospital is your trusted partner in health, upholding the highest standards of quality and safety.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://source.unsplash.com/600x400/?medical,building" alt="SmartCare Hospital Building">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Our Medical Services</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="icon-heart"></i>
+                        <h3>Cardiology</h3>
+                        <p>Expert care for heart health, including diagnostics, treatment, and preventive programs.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-brain"></i>
+                        <h3>Neurology</h3>
+                        <p>Specialized treatment for disorders of the brain, spinal cord, and nervous system.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-bone"></i>
+                        <h3>Orthopedics</h3>
+                        <p>Comprehensive care for musculoskeletal conditions, sports injuries, and joint replacements.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-child"></i>
+                        <h3>Pediatrics</h3>
+                        <p>Dedicated healthcare for infants, children, and adolescents, ensuring their healthy growth.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-ambulance"></i>
+                        <h3>Emergency Care</h3>
+                        <p>24/7 critical care services for all medical emergencies, equipped with advanced life support.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="icon-microscope"></i>
+                        <h3>Diagnostic Services</h3>
+                        <p>Accurate and timely diagnostic tests including MRI, CT scans, X-rays, and lab services.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="doctors" class="doctors">
+            <div class="container">
+                <h2>Meet Our Expert Doctors</h2>
+                <div class="doctors-grid">
+                    <div class="doctor-card">
+                        <img src="https://source.unsplash.com/400x300/?doctor,man" alt="Dr. John Doe">
+                        <div class="doctor-info">
+                            <h3>Dr. John Doe</h3>
+                            <p class="specialization">Cardiologist</p>
+                            <p class="experience">15+ Years Experience</p>
+                            <p class="timings">Mon-Fri: 9:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <img src="https://source.unsplash.com/400x300/?doctor,woman" alt="Dr. Jane Smith">
+                        <div class="doctor-info">
+                            <h3>Dr. Jane Smith</h3>
+                            <p class="specialization">Neurologist</p>
+                            <p class="experience">12 Years Experience</p>
+                            <p class="timings">Tue-Sat: 10:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <img src="https://source.unsplash.com/400x300/?surgeon,man" alt="Dr. Robert Johnson">
+                        <div class="doctor-info">
+                            <h3>Dr. Robert Johnson</h3>
+                            <p class="specialization">Orthopedic Surgeon</p>
+                            <p class="experience">20+ Years Experience</p>
+                            <p class="timings">Mon, Wed, Fri: 8:00 AM - 4:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="doctor-card">
+                        <img src="https://source.unsplash.com/400x300/?pediatrician,woman" alt="Dr. Emily White">
+                        <div class="doctor-info">
+                            <h3>Dr. Emily White</h3>
+                            <p class="specialization">Pediatrician</p>
+                            <p class="experience">10 Years Experience</p>
+                            <p class="timings">Tue-Thu: 9:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="facilities" class="facilities">
+            <div class="container">
+                <h2>Patient Facilities</h2>
+                <ul class="facilities-list">
+                    <li><i class="icon-ambulance"></i> 24/7 Emergency Services</li>
+                    <li><i class="icon-bed"></i> Private & Semi-Private Rooms</li>
+                    <li><i class="icon-pharmacy"></i> In-house Pharmacy</li>
+                    <li><i class="icon-wifi"></i> Free Wi-Fi Access</li>
+                    <li><i class="icon-food"></i> Cafeteria & Dietary Services</li>
+                    <li><i class="icon-parking"></i> Ample Parking Space</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <h2>What Our Patients Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"I received excellent care at SmartCare Hospital. The doctors and nurses were incredibly supportive and professional. Highly recommend!"</p>
+                        <p class="patient-name"><i class="icon-star"></i> Maria S.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The facilities are top-notch, and the staff made me feel comfortable throughout my stay. A truly smart choice for healthcare."</p>
+                        <p class="patient-name"><i class="icon-star"></i> David L.</p>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"From appointment booking to recovery, everything was seamless. Their dedication to patient well-being is evident."</p>
+                        <p class="patient-name"><i class="icon-star"></i> Sarah B.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="data-display" class="data-display">
+            <div class="container">
+                <h3>Backend Data Demo</h3>
+                <div id="data-content">
+                    <p>Loading data from backend (http://localhost:5001/api/data)...</p>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact Us</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Get in Touch</h3>
+                        <div class="contact-details">
+                            <div><i class="icon-map-marker"></i> 123 Healthway, SmartCity, SC 54321</div>
+                            <div><i class="icon-phone"></i> +1 (555) 123-4567</div>
+                            <div><i class="icon-envelope"></i> info@smartcarehospital.com</div>
+                            <div><i class="icon-calendar"></i> Open 24/7 for Emergencies</div>
+                        </div>
+                        <p style="margin-top: 30px;">For general inquiries, please use the form below or contact us directly.</p>
+                    </div>
+                    <div class="appointment-form">
+                        <h3>Book an Appointment</h3>
+                        <form id="appointmentForm">
+                            <label for="name">Full Name:</label>
+                            <input type="text" id="name" name="name" required>
+
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" required>
+
+                            <label for="phone">Phone Number:</label>
+                            <input type="tel" id="phone" name="phone">
+
+                            <label for="date">Preferred Appointment Date:</label>
+                            <input type="date" id="date" name="date" required>
+
+                            <label for="message">Your Message (optional):</label>
+                            <textarea id="message" name="message" rows="5"></textarea>
+
+                            <button type="submit">Submit Appointment</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 SmartCare Hospital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navMenu = document.querySelector('.nav-menu');
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelectorAll('.nav-menu a');
+            const sections = document.querySelectorAll('section');
+
+            // Toggle mobile navigation
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Close mobile nav and smooth scroll when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navMenu.classList.remove('active');
+
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    const headerOffset = document.querySelector('.header').offsetHeight;
+                    const elementPosition = targetSection.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = elementPosition - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // Set active link on scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: `-${document.querySelector('.header').offsetHeight}px 0px -50% 0px`,
+                threshold: 0.3
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${entry.target.id}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+
+            // Appointment Form Submission
+            const appointmentForm = document.getElementById('appointmentForm');
+            appointmentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(appointmentForm);
+                const data = Object.fromEntries(formData.entries());
+
+                console.log('Appointment Form Data:', data);
+                alert('Appointment Request Submitted!\nWe will contact you shortly.\n\n(Check console for form data)');
+                appointmentForm.reset();
+            });
+
+            // Simple Data Demo - Fetch from localhost backend
+            const dataDisplayDiv = document.getElementById('data-content');
+            const apiUrl = 'http://localhost:5001/api/data';
+
+            async function fetchDataDemo() {
+                dataDisplayDiv.innerHTML = '<p>Attempting to fetch data from backend...</p>';
+                try {
+                    const response = await fetch(apiUrl);
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    const data = await response.json();
+                    dataDisplayDiv.innerHTML = `
+                        <h4>Successfully fetched data:</h4>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                        <p>This data would typically come from a database via an API endpoint.</p>
+                    `;
+                } catch (error) {
+                    console.error('Failed to fetch data from backend:', error);
+                    dataDisplayDiv.innerHTML = `
+                        <h4>Could not connect to backend.</h4>
+                        <p>Error: ${error.message}.</p>
+                        <p>The backend server might not be running at <code>${apiUrl}</code> or is unreachable.</p>
+                        <p>Displaying sample data structure instead:</p>
+                        <pre>
+{
+  "message": "This is sample data.",
+  "source": "SmartCare Hospital Backend",
+  "timestamp": "${new Date().toISOString()}",
+  "services_count": 6,
+  "doctors_on_call": 4
+}
+                        </pre>
+                    `;
+                }
+            }
+            fetchDataDemo();
+
+            /*
+            Basic Backend Database Schema Example:
+
+            // Doctors Table
+            CREATE TABLE Doctors (
+                DoctorID INT PRIMARY KEY AUTO_INCREMENT,
+                FirstName VARCHAR(50) NOT NULL,
+                LastName VARCHAR(50) NOT NULL,
+                Specialization VARCHAR(100) NOT NULL,
+                ExperienceYears INT,
+                ConsultationTimings VARCHAR(255),
+                Email VARCHAR(100) UNIQUE,
+                Phone VARCHAR(20)
+            );
+
+            // Services Table
+            CREATE TABLE Services (
+                ServiceID INT PRIMARY KEY AUTO_INCREMENT,
+                Name VARCHAR(100) NOT NULL,
+                Description TEXT,
+                IconName VARCHAR(50) -- e.g., 'icon-heart'
+            );
+
+            // Appointments Table
+            CREATE TABLE Appointments (
+                AppointmentID INT PRIMARY KEY AUTO_INCREMENT,
+                PatientName VARCHAR(100) NOT NULL,
+                PatientEmail VARCHAR(100) NOT NULL,
+                PatientPhone VARCHAR(20),
+                PreferredDate DATE NOT NULL,
+                PreferredTime TIME,
+                DoctorID INT,
+                Message TEXT,
+                Status ENUM('Pending', 'Confirmed', 'Cancelled') DEFAULT 'Pending',
+                CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (DoctorID) REFERENCES Doctors(DoctorID)
+            );
+
+            // Testimonials Table
+            CREATE TABLE Testimonials (
+                TestimonialID INT PRIMARY KEY AUTO_INCREMENT,
+                PatientName VARCHAR(100) NOT NULL,
+                Content TEXT NOT NULL,
+                Rating INT CHECK (Rating >= 1 AND Rating <= 5),
+                Approved BOOLEAN DEFAULT FALSE,
+                CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+            );
+
+            // Facilities Table (Simple list of offerings)
+            CREATE TABLE Facilities (
+                FacilityID INT PRIMARY KEY AUTO_INCREMENT,
+                Name VARCHAR(100) NOT NULL,
+                Description TEXT,
+                IconName VARCHAR(50) -- e.g., 'icon-wifi'
+            );
+
+            // Admin Users Table (for Admin Dashboard authentication)
+            CREATE TABLE AdminUsers (
+                AdminID INT PRIMARY KEY AUTO_INCREMENT,
+                Username VARCHAR(50) UNIQUE NOT NULL,
+                PasswordHash VARCHAR(255) NOT NULL, -- Hashed password
+                Email VARCHAR(100) UNIQUE NOT NULL,
+                Role ENUM('Admin', 'Editor') DEFAULT 'Editor',
+                CreatedAt DATETIME DEFAULT CURRENT_TIMESTAMP
+            );
+            */
+        });
+    </script>
+</body>
+</html>
